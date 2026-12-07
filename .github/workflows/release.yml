@@ -272,9 +272,13 @@ jobs:
   # After publishing, install what a user downloads -- the release asset and the source archive,
   # with no checkout -- on a stock 3.7.x extent. Called rather than triggered by the release event,
   # because a Release created with GITHUB_TOKEN starts no other workflow. See verify-release.yml.
+  #
+  # `./` rather than zizmor's preferred `$/` self-repository syntax: actionlint 1.7.12 rejects `$/`
+  # outright, so the two linters cannot both pass without this ignore. Drop it once the pinned
+  # actionlint understands `$/`.
   verify:
     name: Verify the published release
     needs: publish
-    uses: $/.github/workflows/verify-release.yml
+    uses: ./.github/workflows/verify-release.yml # zizmor: ignore[self-repository]
     with:
       tag: ${{ github.ref_name }}
