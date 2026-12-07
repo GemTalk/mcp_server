@@ -275,6 +275,6 @@ jobs:
   verify:
     name: Verify the published release
     needs: publish
-    uses: ./.github/workflows/verify-release.yml
+    uses: $/.github/workflows/verify-release.yml
     with:
       tag: ${{ github.ref_name }}
